@@ -1,0 +1,38 @@
+# Delphi build output
+Win32/
+Win64/
+OSX64/
+OSXARM64/
+*.dcu
+*.exe
+*.dll
+*.o
+*.obj
+*.pdb
+*.map
+*.rsm
+*.drc
+*.tds
+*.dcp
+*.bpl
+
+# Delphi IDE / per-user files
+__history/
+__recovery/
+*.local
+*.identcache
+*.stat
+*.dsk
+*.~*
+
+# Claude Code per-user settings
+.claude/settings.local.json
+
+# Session transcripts (kept local)
+modelfit_*.md
+modelfit_*.txt
+modelfitter_*.txt
+
+# BioPreDyn-Bench: keep B1-B5 + README only
+BioPreDyn-Bench/B6/
+BioPreDyn-Bench/*.pdf

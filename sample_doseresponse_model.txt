@@ -1,0 +1,28 @@
+// Dose-response demo model (steady-state fitting over a boundary species).
+//
+// Pair this with sample_doseresponse.csv. That data was generated from THIS
+// model at Vm = 5, Km = 2 (with k2 = 0.7 and a little noise). The Vm and Km
+// below are deliberately wrong starting guesses, so fitting them moves the
+// curve onto the data.
+//
+// How to try it:
+//   1. Model tab  -> Load model... -> this file, then Apply / Compile.
+//   2. Data tab   -> Import CSV... -> sample_doseresponse.csv.
+//                    Set "Data type" to "Dose response (steady state)".
+//                    The swept species (Xo) is picked automatically; the S1
+//                    column auto-maps to [S1].
+//   3. Parameters -> tick Vm and Km to fit; leave k2 unticked (held fixed).
+//                    Fitting all three would leave only the ratio Vm/k2
+//                    determined, not Vm and Km separately.
+//   4. Run. Vm should recover to ~5 and Km to ~2; the Results tab shows the
+//      standard errors and the parameter correlation matrix.
+
+J1: $Xo -> S1; Vm*Xo/(Km + Xo);
+J2: S1 -> ;    k2*S1;
+
+Xo = 1;
+S1 = 0;
+
+Vm = 1;
+Km = 8;
+k2 = 0.7;

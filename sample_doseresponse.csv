@@ -1,0 +1,17 @@
+# Steady-state dose-response over Xo, Gaussian noise (sd=0.05)
+# Model: saturating input Vm*Xo/(Km+Xo) feeding first-order removal k2*S1
+# True values: Vm=5, Km=2, k2=0.7
+Xo,S1
+0.2500,0.8620
+0.5000,1.3956
+1.0000,2.3838
+1.5000,3.0205
+2.0000,3.5122
+3.0000,4.2762
+4.0000,4.7516
+6.0000,5.3479
+8.0000,5.6387
+12.0000,6.1066
+16.0000,6.3256
+20.0000,6.6082
+25.0000,6.5452

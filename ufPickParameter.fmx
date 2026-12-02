@@ -1,0 +1,97 @@
+object frmPickParameter: TfrmPickParameter
+  Left = 0
+  Top = 0
+  BorderStyle = Sizeable
+  Caption = 'Choose parameters to plot'
+  ClientHeight = 460
+  ClientWidth = 620
+  Position = MainFormCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnShow = FormShow
+  DesignerMasterStyle = 0
+  object lblFilter: TLabel
+    Position.X = 12.000000000000000000
+    Position.Y = 14.000000000000000000
+    Size.Width = 40.000000000000000000
+    Size.Height = 22.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Filter'
+    TabOrder = 0
+  end
+  object edtFilter: TEdit
+    Touch.InteractiveGestures = [LongTap, DoubleTap]
+    TabOrder = 1
+    Position.X = 56.000000000000000000
+    Position.Y = 11.000000000000000000
+    Size.Width = 400.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    Hint =
+      'Shows only parameters whose name contains this text. Case is igno' +
+      'red.'
+    ParentShowHint = False
+    ShowHint = True
+    OnChangeTracking = edtFilterChangeTracking
+  end
+  object lblCount: TLabel
+    Position.X = 466.000000000000000000
+    Position.Y = 14.000000000000000000
+    Size.Width = 140.000000000000000000
+    Size.Height = 22.000000000000000000
+    Size.PlatformDefault = False
+    Text = ''
+    TabOrder = 2
+  end
+  object lstParameters: TListBox
+    Align = Client
+    MultiSelectStyle = Extended
+    Margins.Left = 12.000000000000000000
+    Margins.Top = 48.000000000000000000
+    Margins.Right = 12.000000000000000000
+    Margins.Bottom = 12.000000000000000000
+    Size.Width = 596.000000000000000000
+    Size.Height = 348.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    DisableFocusEffect = True
+    ItemHeight = 22.000000000000000000
+    DefaultItemStyles.ItemStyle = ''
+    DefaultItemStyles.GroupHeaderStyle = ''
+    DefaultItemStyles.GroupFooterStyle = ''
+    Viewport.Width = 592.000000000000000000
+    Viewport.Height = 344.000000000000000000
+    OnDblClick = lstParametersDblClick
+  end
+  object pnlButtons: TLayout
+    Align = Bottom
+    Position.Y = 408.000000000000000000
+    Size.Width = 620.000000000000000000
+    Size.Height = 52.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 4
+    object btnShow: TButton
+      Position.X = 404.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 96.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Plot selected'
+      Default = True
+      OnClick = btnShowClick
+    end
+    object btnCancel: TButton
+      Cancel = True
+      Position.X = 508.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 96.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Cancel'
+      OnClick = btnCancelClick
+    end
+  end
+end

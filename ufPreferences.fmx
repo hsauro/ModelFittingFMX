@@ -1,0 +1,575 @@
+object frmPreferences: TfrmPreferences
+  Left = 0
+  Top = 0
+  BorderStyle = Single
+  Caption = 'Preferences'
+  ClientHeight = 828
+  ClientWidth = 560
+  Position = MainFormCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnShow = FormShow
+  DesignerMasterStyle = 0
+  object lblIntro: TLabel
+    Align = Top
+    Margins.Left = 12.000000000000000000
+    Margins.Top = 10.000000000000000000
+    Margins.Right = 12.000000000000000000
+    Size.Width = 536.000000000000000000
+    Size.Height = 34.000000000000000000
+    Size.PlatformDefault = False
+    Text =
+      'Settings that can change a fitted number are saved with the proje' +
+      'ct, so a result can always be reproduced. The rest are remembered' +
+      ' for this computer.'
+    TextSettings.WordWrap = True
+    TabOrder = 0
+  end
+  object pnlButtons: TLayout
+    Align = Bottom
+    Position.Y = 776.000000000000000000
+    Size.Width = 560.000000000000000000
+    Size.Height = 52.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object btnOK: TButton
+      Align = Right
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 448.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'OK'
+      OnClick = btnOKClick
+    end
+    object btnCancel: TButton
+      Align = Right
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 340.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Cancel'
+      OnClick = btnCancelClick
+    end
+    object btnRestoreDefaults: TButton
+      Align = Left
+      Margins.Left = 12.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Restore defaults'
+      OnClick = btnRestoreDefaultsClick
+    end
+  end
+  object pnlBody: TLayout
+    Align = Client
+    Size.Width = 560.000000000000000000
+    Size.Height = 464.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object lblProjectHeading: TLabel
+      Position.X = 12.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 536.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, FontColor]
+      TextSettings.Font.Style = [fsBold]
+      Text = 'This project  -  saved in the .omex file'
+      TabOrder = 0
+    end
+    object lblProjectNote: TLabel
+      Position.X = 12.000000000000000000
+      Position.Y = 30.000000000000000000
+      Size.Width = 536.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'These change the numbers, so they travel with the project.'
+      TabOrder = 1
+    end
+    object lblSeed: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 58.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Random seed'
+      TabOrder = 2
+    end
+    object edtSeed: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 3
+      Text = '1'
+      Position.X = 236.000000000000000000
+      Position.Y = 55.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Decides the whole search path of Particle Swarm and Differential ' +
+        'Evolution. The same seed always gives the same answer; change it ' +
+        'to check a result is not a fluke of one starting population.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblStall: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 90.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Give up after N idle generations'
+      TabOrder = 4
+    end
+    object edtStall: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 5
+      Text = '60'
+      Position.X = 236.000000000000000000
+      Position.Y = 87.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'How many generations a global search may go without improving bef' +
+        'ore it stops and reports converged. Lower finishes sooner and ris' +
+        'ks stopping on a plateau it would have climbed out of.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblPopulation: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 122.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Population size  (0 = automatic)'
+      TabOrder = 6
+    end
+    object edtPopulation: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 7
+      Text = '0'
+      Position.X = 236.000000000000000000
+      Position.Y = 119.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Trial parameter sets per generation. 0 lets the optimizer choose ' +
+        'from the number of parameters, which is almost always the right a' +
+        'nswer.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblProfileHeading: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 156.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, FontColor]
+      TextSettings.Font.Style = [fsItalic]
+      Text = 'Profile likelihood'
+      TabOrder = 8
+    end
+    object lblConfidence: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 184.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Confidence level'
+      TabOrder = 9
+    end
+    object cboConfidence: TComboBox
+      Items.Strings = (
+        '68%  (comparable with a standard error)'
+        '90%'
+        '95%'
+        '99%')
+      ItemIndex = 2
+      Position.X = 236.000000000000000000
+      Position.Y = 181.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+    end
+    object lblSteps: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 216.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Points either side'
+      TabOrder = 11
+    end
+    object edtSteps: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 12
+      Text = '12'
+      Position.X = 236.000000000000000000
+      Position.Y = 213.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'How far the curve is mapped either side of the fitted value. Affe' +
+        'cts coverage and run time, not the accuracy of the interval - tha' +
+        't is settled by the refinement steps below.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblRefine: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 248.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Refinement steps'
+      TabOrder = 13
+    end
+    object edtRefine: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 14
+      Text = '8'
+      Position.X = 236.000000000000000000
+      Position.Y = 245.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Bisection steps used to pin down each confidence limit once it ha' +
+        's been bracketed. Each step halves the uncertainty in the limit. 0' +
+        ' turns refinement off, and the interval then depends on the sampl' +
+        'ing above.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblNumericsHeading: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 284.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, FontColor]
+      TextSettings.Font.Style = [fsItalic]
+      Text = 'Numerics'
+      TabOrder = 26
+    end
+    object lblRelTol: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 312.000000000000000000
+      Size.Width = 210.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Integrator tolerance  rel / abs'
+      TabOrder = 27
+    end
+    object edtRelTol: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 28
+      Text = '0'
+      Position.X = 236.000000000000000000
+      Position.Y = 309.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Relative error the integrator is allowed per step. 0 leaves the s' +
+        'imulator on its own setting, which is what a time-course fit alwa' +
+        'ys did. Saving records whatever was actually in force.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object edtAbsTol: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 29
+      Text = '0'
+      Position.X = 372.000000000000000000
+      Position.Y = 309.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Absolute error floor, for species whose values approach zero. 0 l' +
+        'eaves the simulator on its own setting.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblSpanRatio: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 344.000000000000000000
+      Size.Width = 210.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Use log10 when bounds span'
+      TabOrder = 30
+    end
+    object edtSpanRatio: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 31
+      Text = '100'
+      Position.X = 236.000000000000000000
+      Position.Y = 341.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'A parameter whose bounds span at least this factor is estimated i' +
+        'n log10 space. 100 means a decade either side. This changes which' +
+        ' space the search happens in, so it changes results.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblDerivStep: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 376.000000000000000000
+      Size.Width = 210.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'LM derivative step'
+      TabOrder = 32
+    end
+    object edtDerivStep: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 33
+      Text = '1E-4'
+      Position.X = 236.000000000000000000
+      Position.Y = 373.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Finite-difference step Levenberg-Marquardt uses to build its Jaco' +
+        'bian. Too large blurs the derivative, too small drowns it in roun' +
+        'ding. On an ill-conditioned problem this decides the path the fit' +
+        ' takes.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblBootstrapHeading: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 412.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, FontColor]
+      TextSettings.Font.Style = [fsItalic]
+      Text = 'Bootstrap  (replicate count is beside the button on Results)'
+      TabOrder = 34
+    end
+    object lblBootConfidence: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 440.000000000000000000
+      Size.Width = 210.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Confidence level'
+      TabOrder = 35
+    end
+    object cboBootConfidence: TComboBox
+      Items.Strings = (
+        '68%'
+        '90%'
+        '95%'
+        '99%')
+      ItemIndex = 2
+      Position.X = 236.000000000000000000
+      Position.Y = 437.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 36
+      Hint =
+        'The interval level. 68% is the one that compares directly with a p' +
+        'lus-or-minus standard error.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblBootSeed: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 472.000000000000000000
+      Size.Width = 210.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Resampling seed'
+      TabOrder = 37
+    end
+    object edtBootSeed: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 38
+      Text = '12345'
+      Position.X = 236.000000000000000000
+      Position.Y = 469.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Fixes which residuals each replicate draws. The same seed reproduc' +
+        'es a quoted interval exactly rather than approximately, which is w' +
+        'hy it is saved with the project.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object chkInflateResiduals: TCheckBox
+      Position.X = 236.000000000000000000
+      Position.Y = 501.000000000000000000
+      Size.Width = 290.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 39
+      Text = 'Correct residuals for degrees of freedom'
+      IsChecked = True
+      Hint =
+        'A fit absorbs some of its own noise, so the residuals it leaves ar' +
+        'e too small by about sqrt(1 - p/n). This puts it back. Skipped aut' +
+        'omatically when there are no spare degrees of freedom.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblMachineHeading: TLabel
+      Position.X = 12.000000000000000000
+      Position.Y = 548.000000000000000000
+      Size.Width = 536.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, FontColor]
+      TextSettings.Font.Style = [fsBold]
+      Text = 'This computer  -  remembered between sessions'
+      TabOrder = 15
+    end
+    object lblMachineNote: TLabel
+      Position.X = 12.000000000000000000
+      Position.Y = 570.000000000000000000
+      Size.Width = 536.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'These change speed and presentation. They never change a result.'
+      TabOrder = 16
+    end
+    object chkPrefParallel: TCheckBox
+      Position.X = 24.000000000000000000
+      Position.Y = 598.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 17
+      Text = 'Use all processor cores by default'
+    end
+    object lblPrefCores: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 628.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Cores to use  (0 = all)'
+      TabOrder = 18
+    end
+    object edtPrefCores: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 19
+      Text = '0'
+      Position.X = 236.000000000000000000
+      Position.Y = 625.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Lower this to keep the machine responsive during a long fit. The ' +
+        'answer is identical however many cores are used - only the time c' +
+        'hanges.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblPreview: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 660.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Preview curve points'
+      TabOrder = 20
+    end
+    object edtPreview: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 21
+      Text = '200'
+      Position.X = 236.000000000000000000
+      Position.Y = 657.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Points in the model curve drawn over your data. Fewer redraws fas' +
+        'ter on a slow model.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblPreviewDose: TLabel
+      Position.X = 340.000000000000000000
+      Position.Y = 660.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'dose sweep'
+      TabOrder = 22
+    end
+    object edtPreviewDose: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 23
+      Text = '50'
+      Position.X = 430.000000000000000000
+      Position.Y = 657.000000000000000000
+      Size.Width = 80.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Points in a dose-response preview. Lower than the time-course fig' +
+        'ure because each one is a steady-state solve.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object lblFloor: TLabel
+      Position.X = 24.000000000000000000
+      Position.Y = 692.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Flag a fit below R-squared'
+      TabOrder = 24
+    end
+    object edtFloor: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 25
+      Text = '0.90'
+      Position.X = 236.000000000000000000
+      Position.Y = 689.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      Hint =
+        'Below this the results pane adds a "worth checking" note. 0.90 su' +
+        'its clean synthetic data; real measurements often sit lower witho' +
+        'ut anything being wrong.'
+      ParentShowHint = False
+      ShowHint = True
+    end
+  end
+end

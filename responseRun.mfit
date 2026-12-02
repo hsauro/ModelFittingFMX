@@ -1,0 +1,175 @@
+﻿{
+  "format": "ModelFittingProject",
+  "version": 1,
+  "model": {
+    "source": "antimony",
+    "text": "// Dose-response demo model (steady-state fitting over a boundary species).\n//\n// Pair this with sample_doseresponse.csv. That data was generated from THIS\n// model at Vm = 5, Km = 2 (with k2 = 0.7 and a little noise). The Vm and Km\n// below are deliberately wrong starting guesses, so fitting them moves the\n// curve onto the data.\n//\n// How to try it:\n//   1. Model tab  -> Load model... -> this file, then Apply / Compile.\n//   2. Data tab   -> Import CSV... -> sample_doseresponse.csv.\n//                    Set \"Data type\" to \"Dose response (steady state)\".\n//                    The swept species (Xo) is picked automatically; the S1\n//                    column auto-maps to [S1].\n//   3. Parameters -> tick Vm and Km to fit; leave k2 unticked (held fixed).\n//                    Fitting all three would leave only the ratio Vm/k2\n//                    determined, not Vm and Km separately.\n//   4. Run. Vm should recover to ~5 and Km to ~2; the Results tab shows the\n//      standard errors and the parameter correlation matrix.\n\nJ1: $Xo -> S1; Vm*Xo/(Km + Xo);\nJ2: S1 -> ;    k2*S1;\n\nXo = 1;\nS1 = 0;\n\nVm = 1;\nKm = 8;\nk2 = 0.7;\n",
+    "sourceFile": "D:\\Documents\\Embarcadero\\Studio\\Projects\\FMX\\ModelFittingFMX\\sample_doseresponse_model.txt"
+  },
+  "optimizer": {
+    "kind": "levenbergMarquardt",
+    "maxIterations": 1000,
+    "tolerance": 1E-6
+  },
+  "parameters": [
+    {
+      "id": "Vm",
+      "fit": true,
+      "initialGuess": 1,
+      "lowerBound": null,
+      "upperBound": null
+    },
+    {
+      "id": "Km",
+      "fit": true,
+      "initialGuess": 8,
+      "lowerBound": null,
+      "upperBound": null
+    },
+    {
+      "id": "k2",
+      "fit": true,
+      "initialGuess": 0.2,
+      "lowerBound": null,
+      "upperBound": null
+    }
+  ],
+  "datasets": [
+    {
+      "name": "sample_doseresponse.csv",
+      "kind": "timeCourse",
+      "weighting": "uniform",
+      "independentHeader": "Xo",
+      "sweptSymbol": "",
+      "steadyState": {
+        "method": "integrate",
+        "stepEnd": 60,
+        "stepPoints": 5,
+        "tolerance": 1E-6,
+        "maxSteps": 100,
+        "presimulate": true
+      },
+      "independent": [
+        0.25,
+        0.5,
+        1,
+        1.5,
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        16,
+        20,
+        25
+      ],
+      "columns": [
+        {
+          "header": "S1",
+          "symbol": "[S1]",
+          "values": [
+            0.86200000000000013,
+            1.3956,
+            2.3838,
+            3.0205,
+            3.5121999999999994,
+            4.2762000000000013,
+            4.7516000000000006,
+            5.3478999999999994,
+            5.6387,
+            6.1066,
+            6.3256,
+            6.6082,
+            6.5452
+          ],
+          "errors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "result": {
+    "optimizerName": "Levenberg-Marquardt",
+    "converged": true,
+    "status": "Converged after 14 iterations.",
+    "sumOfSquares": 0.82629133392006656,
+    "chiSquare": 0.082629133392006656,
+    "rmse": 0.2521128156996489,
+    "rSquared": 0.98240303630505549,
+    "iterations": 14,
+    "evaluations": 126,
+    "observationCount": 13,
+    "elapsedMs": 14,
+    "estimates": [
+      {
+        "id": "Vm",
+        "initialGuess": 1,
+        "fittedValue": 5.7232918298813773,
+        "standardError": 5.8716686321274022,
+        "hasStandardError": true
+      },
+      {
+        "id": "Km",
+        "initialGuess": 8,
+        "fittedValue": 1.2810404152828491,
+        "standardError": 2.2099773278490474,
+        "hasStandardError": true
+      },
+      {
+        "id": "k2",
+        "initialGuess": 0.2,
+        "fittedValue": 0.40095710127100166,
+        "standardError": 0.035282624210933,
+        "hasStandardError": true
+      }
+    ],
+    "correlation": [
+      [
+        1,
+        0.99816278455959616,
+        0.607940795777866
+      ],
+      [
+        0.99816278455959706,
+        1,
+        0.56065967701596653
+      ],
+      [
+        0.6079407957778519,
+        0.56065967701595187,
+        1
+      ]
+    ],
+    "residuals": [
+      [
+        0.26514735675816726,
+        0.25882001047256954,
+        0.31674263962334989,
+        0.19216605555870858,
+        0.060886562297420621,
+        -0.10211846944201053,
+        -0.24750633707014826,
+        -0.34533355805063162,
+        -0.36584299904131437,
+        -0.1001819185339352,
+        0.078142618073902886,
+        0.35255842148843187,
+        0.28777680256187034
+      ]
+    ]
+  }
+}

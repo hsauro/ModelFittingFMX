@@ -1,0 +1,1499 @@
+object frmMain: TfrmMain
+  Left = 0
+  Top = 0
+  Caption = 'Model Fitting'
+  ClientHeight = 912
+  ClientWidth = 1496
+  Position = MainFormCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnCloseQuery = FormCloseQuery
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object tbMain: TToolBar
+    Size.Width = 1496.000000000000000000
+    Size.Height = 40.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object btnNew: TButton
+      Align = Left
+      Margins.Left = 4.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 4.000000000000000000
+      Position.Y = 4.000000000000000000
+      Size.Width = 70.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'New'
+      OnClick = btnNewClick
+    end
+    object btnOpen: TButton
+      Align = Left
+      Margins.Left = 4.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 78.000000000000000000
+      Position.Y = 4.000000000000000000
+      Size.Width = 70.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Open'
+      OnClick = btnOpenClick
+    end
+    object btnSave: TButton
+      Align = Left
+      Margins.Left = 4.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 152.000000000000000000
+      Position.Y = 4.000000000000000000
+      Size.Width = 70.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Save'
+      OnClick = btnSaveClick
+    end
+    object btnSaveAs: TButton
+      Align = Left
+      Margins.Left = 4.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 226.000000000000000000
+      Position.Y = 4.000000000000000000
+      Size.Width = 80.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Save As'
+      OnClick = btnSaveAsClick
+    end
+    object lblProjectTitle: TLabel
+      Align = Client
+      StyledSettings = [Family, Style, FontColor]
+      Margins.Left = 16.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Size.Width = 1166.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 14.000000000000000000
+      Text = '(untitled project)'
+      TabOrder = 4
+    end
+  end
+  object pnlWork: TLayout
+    Align = Left
+    Position.Y = 40.000000000000000000
+    Size.Width = 835.000000000000000000
+    Size.Height = 872.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object pnlParams: TLayout
+      Align = Bottom
+      Position.Y = 592.000000000000000000
+      Size.Width = 835.000000000000000000
+      Size.Height = 280.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      object pnlRunControls: TLayout
+        Align = Bottom
+        Position.Y = 200.000000000000000000
+        Size.Width = 835.000000000000000000
+        Size.Height = 80.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        object lblOptimizer: TLabel
+          Position.X = 8.000000000000000000
+          Position.Y = 10.000000000000000000
+          Size.Width = 70.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Optimizer'
+          TabOrder = 0
+        end
+        object cboOptimizer: TComboBox
+          Items.Strings = (
+            'Levenberg-Marquardt'
+            'Nelder-Mead'
+            'Particle Swarm'
+            'Differential Evolution')
+          ItemIndex = 0
+          Position.X = 68.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 170.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+        end
+        object lblMaxIter: TLabel
+          Position.X = 244.000000000000000000
+          Position.Y = 10.000000000000000000
+          Size.Width = 70.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Max iter'
+          TabOrder = 2
+        end
+        object edtMaxIter: TEdit
+          Touch.InteractiveGestures = [LongTap, DoubleTap]
+          TabOrder = 3
+          Text = '1000'
+          Position.X = 296.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 61.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object lblTolerance: TLabel
+          Position.X = 364.000000000000000000
+          Position.Y = 10.000000000000000000
+          Size.Width = 70.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Tolerance'
+          TabOrder = 4
+        end
+        object edtTolerance: TEdit
+          Touch.InteractiveGestures = [LongTap, DoubleTap]
+          TabOrder = 5
+          Text = '1e-6'
+          Position.X = 421.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 71.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object btnRun: TButton
+          Enabled = False
+          Position.X = 8.000000000000000000
+          Position.Y = 44.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 6
+          Text = 'Run'
+          OnClick = btnRunClick
+        end
+        object chkParallel: TCheckBox
+          Hint = 
+            'Evaluates a whole generation of trial parameters at once, spread' +
+            ' over separate worker processes. Only Particle Swarm and Differe' +
+            'ntial Evolution can use it, and only on a fit long enough to be ' +
+            'worth the few seconds the workers take to start. The answer is i' +
+            'dentical either way, only faster - about seven times on a large ' +
+            'fit.'
+          IsChecked = True
+          Position.X = 190.000000000000000000
+          Position.Y = 47.000000000000000000
+          Size.Width = 175.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 9
+          Text = 'Use worker processes'
+          ParentShowHint = False
+          ShowHint = True
+        end
+        object chkPolish: TCheckBox
+          Hint = 
+            'After the search finishes, run Levenberg-Marquardt from wherever' +
+            ' it got to. Refines the answer and produces the standard errors ' +
+            'a search method cannot. Ignored if Levenberg-Marquardt is alread' +
+            'y selected.'
+          Position.X = 473.000000000000000000
+          Position.Y = 48.000000000000000000
+          Size.Width = 260.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 12
+          Text = 'Then polish with Levenberg-Marquardt'
+          ParentShowHint = False
+          ShowHint = True
+        end
+        object lblCores: TLabel
+          Position.X = 347.000000000000000000
+          Position.Y = 47.000000000000000000
+          Size.Width = 40.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Workers'
+          TabOrder = 10
+        end
+        object edtCores: TEdit
+          Touch.InteractiveGestures = [LongTap, DoubleTap]
+          TabOrder = 11
+          Text = '0'
+          Position.X = 389.000000000000000000
+          Position.Y = 45.000000000000000000
+          Hint = 
+            'How many worker processes to run at once. Sixteen is the measure' +
+            'd sweet spot - beyond that each extra worker costs a model load ' +
+            'and returns nothing. Lower it to keep the machine responsive, or' +
+            ' set 1 to fit in a single process. The answer is the same either' +
+            ' way.'
+          Size.Width = 50.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          ParentShowHint = False
+          ShowHint = True
+        end
+        object btnCancel: TButton
+          Enabled = False
+          Position.X = 94.000000000000000000
+          Position.Y = 44.000000000000000000
+          Size.Width = 80.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 7
+          Text = 'Cancel'
+          OnClick = btnCancelClick
+        end
+        object lblProgress: TLabel
+          Anchors = [akLeft, akTop, akRight]
+          Position.X = 508.000000000000000000
+          Size.Width = 318.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'No model loaded.'
+          TabOrder = 8
+        end
+      end
+      object lblParamCount: TLabel
+        Align = Bottom
+        StyledSettings = [Family, Style, FontColor]
+        Margins.Left = 6.000000000000000000
+        Margins.Right = 6.000000000000000000
+        Position.X = 6.000000000000000000
+        Position.Y = 178.000000000000000000
+        Size.Width = 823.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'No parameters.'
+        TabOrder = 4
+      end
+      object lblParamsHeading: TLabel
+        Align = Top
+        Margins.Left = 6.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Position.X = 6.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 829.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'Parameters to fit'
+        TabOrder = 1
+      end
+      object pnlParamTools: TLayout
+        Align = Top
+        Position.Y = 26.000000000000000000
+        Size.Width = 835.000000000000000000
+        Size.Height = 34.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        object btnSelectAll: TButton
+          Align = Left
+          Margins.Left = 6.000000000000000000
+          Margins.Top = 3.000000000000000000
+          Margins.Bottom = 3.000000000000000000
+          Position.X = 6.000000000000000000
+          Position.Y = 3.000000000000000000
+          Size.Width = 72.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Select all'
+          OnClick = btnSelectAllClick
+        end
+        object btnUnselectAll: TButton
+          Align = Left
+          Margins.Left = 4.000000000000000000
+          Margins.Top = 3.000000000000000000
+          Margins.Bottom = 3.000000000000000000
+          Position.X = 82.000000000000000000
+          Position.Y = 3.000000000000000000
+          Size.Width = 74.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Unselect all'
+          OnClick = btnUnselectAllClick
+        end
+        object btnResetGuesses: TButton
+          Align = Left
+          Margins.Left = 4.000000000000000000
+          Margins.Top = 3.000000000000000000
+          Margins.Bottom = 3.000000000000000000
+          Position.X = 160.000000000000000000
+          Position.Y = 3.000000000000000000
+          Size.Width = 96.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Reset to model'
+          OnClick = btnResetGuessesClick
+        end
+        object btnSetBounds: TButton
+          Align = Left
+          Hint = 
+            'Sets lower and upper bounds on every ticked parameter as a facto' +
+            'r either side of its initial guess. A factor of 10 gives guess/1' +
+            '0 .. guess*10, which is a 100-fold range.'
+          Margins.Left = 4.000000000000000000
+          Margins.Top = 3.000000000000000000
+          Margins.Bottom = 3.000000000000000000
+          Position.X = 260.000000000000000000
+          Position.Y = 3.000000000000000000
+          Size.Width = 90.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 6
+          Text = 'Set bounds...'
+          ParentShowHint = False
+          ShowHint = True
+          OnClick = btnSetBoundsClick
+        end
+        object edtParamFilter: TEdit
+          Touch.InteractiveGestures = [LongTap, DoubleTap]
+          Align = Left
+          TabOrder = 4
+          Position.X = 362.000000000000000000
+          Position.Y = 3.000000000000000000
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 3.000000000000000000
+          Margins.Bottom = 3.000000000000000000
+          Size.Width = 150.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TextPrompt = 'Filter by name'
+          OnChangeTracking = edtParamFilterChangeTracking
+        end
+        object chkTickedFirst: TCheckBox
+          Align = Left
+          Margins.Left = 8.000000000000000000
+          Position.X = 520.000000000000000000
+          Size.Width = 81.000000000000000000
+          Size.Height = 34.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 5
+          Text = 'Ticked first'
+          OnChange = chkTickedFirstChange
+        end
+        object lblParamsHint: TLabel
+          Align = Client
+          Margins.Left = 12.000000000000000000
+          Margins.Right = 6.000000000000000000
+          Size.Width = 216.000000000000000000
+          Size.Height = 34.000000000000000000
+          Size.PlatformDefault = False
+          Text = 'Guesses seed from the model; edit a cell to override.'
+          TabOrder = 3
+        end
+      end
+      object grdParams: TStringGrid
+        Align = Client
+        CanFocus = True
+        ClipChildren = True
+        Size.Width = 835.000000000000000000
+        Size.Height = 118.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        RowCount = 0
+        OnEditingDone = grdParamsEditingDone
+        Viewport.Width = 831.000000000000000000
+        Viewport.Height = 93.000000000000000000
+        object colFit: TCheckColumn
+          Header = 'Fit'
+          HeaderSettings.TextSettings.WordWrap = False
+          ReadOnly = True
+          Size.Width = 40.000000000000000000
+        end
+        object colParamId: TStringColumn
+          Header = 'Parameter'
+          HeaderSettings.TextSettings.WordWrap = False
+          ReadOnly = True
+          Size.Width = 130.000000000000000000
+        end
+        object colInitial: TStringColumn
+          Header = 'Initial guess'
+          HeaderSettings.TextSettings.WordWrap = False
+        end
+        object colLower: TStringColumn
+          Header = 'Lower'
+          HeaderSettings.TextSettings.WordWrap = False
+          Size.Width = 90.000000000000000000
+        end
+        object colUpper: TStringColumn
+          Header = 'Upper'
+          HeaderSettings.TextSettings.WordWrap = False
+          Size.Width = 90.000000000000000000
+        end
+        object colScale: TPopupColumn
+          Header = 'Scale'
+          HeaderSettings.TextSettings.WordWrap = False
+          Items.Strings = (
+            'linear'
+            'log10')
+          Size.Width = 70.000000000000000000
+        end
+        object colFitted: TStringColumn
+          Header = 'Fitted'
+          HeaderSettings.TextSettings.WordWrap = False
+          ReadOnly = True
+        end
+        object colStdError: TStringColumn
+          Header = #177' error'
+          HeaderSettings.TextSettings.WordWrap = False
+          ReadOnly = True
+          Size.Width = 90.000000000000000000
+        end
+      end
+    end
+    object splWork: TSplitter
+      Align = Bottom
+      Cursor = crVSplit
+      MinSize = 120.000000000000000000
+      Position.Y = 586.000000000000000000
+      Size.Width = 835.000000000000000000
+      Size.Height = 6.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object tabWork: TTabControl
+      Align = Client
+      Size.Width = 835.000000000000000000
+      Size.Height = 586.000000000000000000
+      Size.PlatformDefault = False
+      TabIndex = 0
+      TabOrder = 2
+      TabPosition = Top
+      Sizes = (
+        835s
+        560s
+        835s
+        560s
+        835s
+        560s)
+      object tbModel: TTabItem
+        CustomIcon = <
+          item
+          end>
+        IsSelected = True
+        Size.Width = 55.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        StyleLookup = ''
+        TabOrder = 0
+        Text = 'Model'
+        ExplicitSize.cx = 62.000000000000000000
+        ExplicitSize.cy = 26.000000000000000000
+        object pnlModelTools: TLayout
+          Align = Top
+          Size.Width = 835.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object btnLoadModel: TButton
+            Align = Left
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Position.X = 6.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 130.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'Load model...'
+            OnClick = btnLoadModelClick
+          end
+          object btnApplyModel: TButton
+            Align = Left
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Position.X = 142.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 130.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Text = 'Apply / Compile'
+            OnClick = btnApplyModelClick
+          end
+          object btnExportSBML: TButton
+            Align = Left
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Position.X = 278.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 130.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Text = 'Export SBML...'
+            OnClick = btnExportSBMLClick
+          end
+          object lblModelStatus: TLabel
+            Align = Client
+            Margins.Left = 14.000000000000000000
+            Margins.Right = 6.000000000000000000
+            Size.Width = 407.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'No model loaded.'
+            TabOrder = 3
+          end
+        end
+        object memModelErrors: TMemo
+          Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+          DataDetectorTypes = []
+          ReadOnly = True
+          Align = Bottom
+          Position.Y = 460.000000000000000000
+          Size.Width = 835.000000000000000000
+          Size.Height = 100.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Viewport.Width = 831.000000000000000000
+          Viewport.Height = 96.000000000000000000
+        end
+        object splModel: TSplitter
+          Align = Bottom
+          Cursor = crVSplit
+          MinSize = 60.000000000000000000
+          Position.Y = 454.000000000000000000
+          Size.Width = 835.000000000000000000
+          Size.Height = 6.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object memAntimony: TMemo
+          Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+          DataDetectorTypes = []
+          Lines.Strings = (
+            '// Enter an Antimony model, then press Apply / Compile.'
+            '//'
+            '// The k values below are deliberately poor starting guesses, so'
+            
+              '// that fitting sample_timecourse.csv visibly moves the curve on' +
+              'to'
+            '// the data. That file was generated from this model with'
+            '// k1 = 0.4, k2 = 0.6, k3 = 0.3 plus noise - the answer the fit'
+            '// should recover.'
+            ''
+            'J1: $Xo -> S1; k1*Xo;'
+            'J2: S1 -> S2;  k2*S1;'
+            'J3: S2 -> ;    k3*S2;'
+            ''
+            'Xo = 10;'
+            'S1 = 0;'
+            'S2 = 0;'
+            'k1 = 1.0;'
+            'k2 = 0.2;'
+            'k3 = 0.9;')
+          StyledSettings = [Family, Style, FontColor]
+          TextSettings.Font.Size = 16.000000000000000000
+          Align = Client
+          Size.Width = 835.000000000000000000
+          Size.Height = 414.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+          Viewport.Width = 831.000000000000000000
+          Viewport.Height = 410.000000000000000000
+        end
+      end
+      object tbData: TTabItem
+        CustomIcon = <
+          item
+          end>
+        IsSelected = False
+        Size.Width = 45.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        StyleLookup = ''
+        TabOrder = 0
+        Text = 'Data'
+        ExplicitSize.cx = 55.000000000000000000
+        ExplicitSize.cy = 26.000000000000000000
+        object pnlDataSets: TLayout
+          Align = Left
+          Size.Width = 190.000000000000000000
+          Size.Height = 380.000000000000000000
+          Size.PlatformDefault = False
+          Visible = False
+          TabOrder = 3
+          object lblDataSetsHeading: TLabel
+            Align = Top
+            StyledSettings = [Family, Size, FontColor]
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 4.000000000000000000
+            Position.X = 6.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 184.000000000000000000
+            Size.Height = 20.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Data sets'
+            TabOrder = 0
+          end
+          object pnlDataSetButtons: TLayout
+            Align = Bottom
+            Position.Y = 348.000000000000000000
+            Size.Width = 190.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            object btnAddDataSet: TButton
+              Align = Left
+              Margins.Left = 6.000000000000000000
+              Margins.Top = 3.000000000000000000
+              Margins.Bottom = 3.000000000000000000
+              Position.X = 6.000000000000000000
+              Position.Y = 3.000000000000000000
+              Size.Width = 30.000000000000000000
+              Size.Height = 26.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              Text = '+'
+              OnClick = btnAddDataSetClick
+            end
+            object btnRemoveDataSet: TButton
+              Align = Left
+              Margins.Left = 4.000000000000000000
+              Margins.Top = 3.000000000000000000
+              Margins.Bottom = 3.000000000000000000
+              Position.X = 40.000000000000000000
+              Position.Y = 3.000000000000000000
+              Size.Width = 30.000000000000000000
+              Size.Height = 26.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              Text = '-'
+              OnClick = btnRemoveDataSetClick
+            end
+            object btnRenameDataSet: TButton
+              Align = Left
+              Margins.Left = 4.000000000000000000
+              Margins.Top = 3.000000000000000000
+              Margins.Bottom = 3.000000000000000000
+              Position.X = 74.000000000000000000
+              Position.Y = 3.000000000000000000
+              Size.Width = 66.000000000000000000
+              Size.Height = 26.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              Text = 'Rename'
+              OnClick = btnRenameDataSetClick
+            end
+          end
+          object pnlSetWeight: TLayout
+            Align = Bottom
+            Position.Y = 294.000000000000000000
+            Size.Width = 190.000000000000000000
+            Size.Height = 54.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            object lblSetWeight: TLabel
+              Align = Top
+              Hint = 
+                'Multiplies this whole dataset'#39's contribution to the fit, on top ' +
+                'of the per-point Weighting mode. 1 counts it normally; 2 counts ' +
+                'it twice as much as a set left at 1.'
+              Margins.Left = 6.000000000000000000
+              Margins.Right = 4.000000000000000000
+              Position.X = 6.000000000000000000
+              Size.Width = 180.000000000000000000
+              Size.Height = 20.000000000000000000
+              Size.PlatformDefault = False
+              Text = 'Set weight multiplier'
+              ParentShowHint = False
+              ShowHint = True
+              TabOrder = 0
+            end
+            object edtSetWeight: TEdit
+              Touch.InteractiveGestures = [LongTap, DoubleTap]
+              Align = Left
+              TabOrder = 1
+              Text = '1'
+              Position.X = 6.000000000000000000
+              Position.Y = 22.000000000000000000
+              Margins.Left = 6.000000000000000000
+              Margins.Top = 2.000000000000000000
+              Margins.Bottom = 3.000000000000000000
+              Size.Width = 60.000000000000000000
+              Size.Height = 29.000000000000000000
+              Size.PlatformDefault = False
+              OnExit = edtSetWeightExit
+            end
+          end
+          object lstDataSets: TListBox
+            Align = Client
+            Margins.Left = 4.000000000000000000
+            Margins.Top = 2.000000000000000000
+            Margins.Right = 2.000000000000000000
+            Size.Width = 184.000000000000000000
+            Size.Height = 268.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            DisableFocusEffect = True
+            DefaultItemStyles.ItemStyle = ''
+            DefaultItemStyles.GroupHeaderStyle = ''
+            DefaultItemStyles.GroupFooterStyle = ''
+            ShowCheckboxes = True
+            OnChange = lstDataSetsChange
+            OnChangeCheck = lstDataSetsChangeCheck
+            Viewport.Width = 180.000000000000000000
+            Viewport.Height = 264.000000000000000000
+          end
+        end
+        object splDataSets: TSplitter
+          Align = Left
+          Cursor = crHSplit
+          MinSize = 120.000000000000000000
+          Position.X = 190.000000000000000000
+          Size.Width = 4.000000000000000000
+          Size.Height = 380.000000000000000000
+          Size.PlatformDefault = False
+          Visible = False
+        end
+        object pnlDataTools: TLayout
+          Align = Top
+          Size.Width = 835.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object btnImportCSV: TButton
+            Align = Left
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Position.X = 6.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'Import CSV...'
+            OnClick = btnImportCSVClick
+          end
+          object btnPasteData: TButton
+            Align = Left
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Position.X = 122.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 90.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Text = 'Paste'
+            OnClick = btnPasteDataClick
+          end
+          object btnClearData: TButton
+            Align = Left
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Position.X = 218.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 80.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Text = 'Clear'
+            OnClick = btnClearDataClick
+          end
+          object lblDataStatus: TLabel
+            Align = Client
+            Margins.Left = 14.000000000000000000
+            Margins.Right = 6.000000000000000000
+            Size.Width = 517.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'No data loaded.'
+            TabOrder = 3
+          end
+        end
+        object pnlDataOptions: TLayout
+          Align = Top
+          Position.Y = 40.000000000000000000
+          Size.Width = 835.000000000000000000
+          Size.Height = 136.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          object lblDatasetKind: TLabel
+            Position.X = 6.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 90.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Data type'
+            TabOrder = 0
+          end
+          object cboDatasetKind: TComboBox
+            Items.Strings = (
+              'Time course'
+              'Dose response (steady state)')
+            ItemIndex = 0
+            Position.X = 100.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 210.000000000000000000
+            Size.Height = 26.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            OnChange = cboDatasetKindChange
+          end
+          object lblWeighting: TLabel
+            Position.X = 324.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 74.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Weighting'
+            TabOrder = 2
+          end
+          object cboWeighting: TComboBox
+            Items.Strings = (
+              'None (all points equal)'
+              'From imported errors'
+              'Relative (1/|y|), per point'
+              'Scale by column mean'
+              'Scale by column mean square'
+              'Scale by column std deviation')
+            ItemIndex = 4
+            Position.X = 400.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 210.000000000000000000
+            Size.Height = 26.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            OnChange = cboWeightingChange
+          end
+          object lblSweptSymbol: TLabel
+            Enabled = False
+            Position.X = 6.000000000000000000
+            Position.Y = 40.000000000000000000
+            Size.Width = 90.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Swept species'
+            TabOrder = 4
+          end
+          object cboSweptSymbol: TComboBox
+            Enabled = False
+            Position.X = 100.000000000000000000
+            Position.Y = 38.000000000000000000
+            Size.Width = 210.000000000000000000
+            Size.Height = 26.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 5
+            OnChange = cboSweptSymbolChange
+          end
+          object lblSteadyHeading: TLabel
+            Enabled = False
+            Position.X = 6.000000000000000000
+            Position.Y = 72.000000000000000000
+            Size.Width = 90.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Steady state'
+            TabOrder = 6
+          end
+          object cboSteadyMethod: TComboBox
+            Enabled = False
+            Items.Strings = (
+              'Integrate to steady state (fast)'
+              'Newton solver')
+            ItemIndex = 0
+            Position.X = 100.000000000000000000
+            Position.Y = 70.000000000000000000
+            Size.Width = 210.000000000000000000
+            Size.Height = 26.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 7
+            OnChange = cboSteadyMethodChange
+          end
+          object lblSteadyTol: TLabel
+            Enabled = False
+            Position.X = 324.000000000000000000
+            Position.Y = 72.000000000000000000
+            Size.Width = 74.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Tolerance'
+            TabOrder = 8
+          end
+          object edtSteadyTol: TEdit
+            Touch.InteractiveGestures = [LongTap, DoubleTap]
+            TabOrder = 9
+            Text = '1e-6'
+            Position.X = 400.000000000000000000
+            Position.Y = 70.000000000000000000
+            Enabled = False
+            Size.Width = 90.000000000000000000
+            Size.Height = 26.000000000000000000
+            Size.PlatformDefault = False
+          end
+          object chkPresimulate: TCheckBox
+            Enabled = False
+            IsChecked = True
+            Position.X = 100.000000000000000000
+            Position.Y = 104.000000000000000000
+            Size.Width = 170.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 10
+            Text = 'Presimulate first'
+            OnChange = chkPresimulateChange
+          end
+          object lblStepEnd: TLabel
+            Enabled = False
+            Position.X = 276.000000000000000000
+            Position.Y = 104.000000000000000000
+            Size.Width = 60.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'step'
+            TabOrder = 11
+          end
+          object edtStepEnd: TEdit
+            Touch.InteractiveGestures = [LongTap, DoubleTap]
+            TabOrder = 12
+            Text = '60'
+            Position.X = 338.000000000000000000
+            Position.Y = 102.000000000000000000
+            Enabled = False
+            Size.Width = 70.000000000000000000
+            Size.Height = 26.000000000000000000
+            Size.PlatformDefault = False
+          end
+          object lblStepPoints: TLabel
+            Enabled = False
+            Position.X = 418.000000000000000000
+            Position.Y = 104.000000000000000000
+            Size.Width = 50.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'points'
+            TabOrder = 13
+          end
+          object edtStepPoints: TEdit
+            Touch.InteractiveGestures = [LongTap, DoubleTap]
+            TabOrder = 14
+            Text = '5'
+            Position.X = 470.000000000000000000
+            Position.Y = 102.000000000000000000
+            Enabled = False
+            Size.Width = 60.000000000000000000
+            Size.Height = 26.000000000000000000
+            Size.PlatformDefault = False
+          end
+        end
+        object pnlMapping: TLayout
+          Align = Bottom
+          Position.Y = 410.000000000000000000
+          Size.Width = 835.000000000000000000
+          Size.Height = 150.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          object lblMappingHeading: TLabel
+            Align = Top
+            Margins.Left = 6.000000000000000000
+            Position.X = 6.000000000000000000
+            Size.Width = 829.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Map each data column to a model symbol'
+            TabOrder = 0
+          end
+          object grdMapping: TStringGrid
+            Align = Client
+            CanFocus = True
+            ClipChildren = True
+            Size.Width = 835.000000000000000000
+            Size.Height = 128.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            RowCount = 0
+            OnEditingDone = grdMappingEditingDone
+            Viewport.Width = 831.000000000000000000
+            Viewport.Height = 103.000000000000000000
+            object colMapHeader: TStringColumn
+              Header = 'Data column'
+              HeaderSettings.TextSettings.WordWrap = False
+              ReadOnly = True
+              Size.Width = 180.000000000000000000
+            end
+            object colMapSymbol: TPopupColumn
+              Header = 'Model symbol'
+              HeaderSettings.TextSettings.WordWrap = False
+              Size.Width = 220.000000000000000000
+            end
+          end
+        end
+        object splData: TSplitter
+          Align = Bottom
+          Cursor = crVSplit
+          MinSize = 80.000000000000000000
+          Position.Y = 404.000000000000000000
+          Size.Width = 835.000000000000000000
+          Size.Height = 6.000000000000000000
+          Size.PlatformDefault = False
+        end
+        object grdData: TStringGrid
+          Align = Client
+          CanFocus = True
+          ClipChildren = True
+          Size.Width = 835.000000000000000000
+          Size.Height = 228.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 4
+          RowCount = 0
+          OnEditingDone = grdDataEditingDone
+          Viewport.Width = 831.000000000000000000
+          Viewport.Height = 203.000000000000000000
+        end
+      end
+      object tbResults: TTabItem
+        CustomIcon = <
+          item
+          end>
+        IsSelected = False
+        Size.Width = 57.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        StyleLookup = ''
+        TabOrder = 0
+        Text = 'Results'
+        ExplicitSize.cx = 69.000000000000000000
+        ExplicitSize.cy = 26.000000000000000000
+        object pnlResultsTools: TLayout
+          Align = Top
+          Size.Width = 835.000000000000000000
+          Size.Height = 40.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          object btnResetParams: TButton
+            Align = Left
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Position.X = 6.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 170.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'Reset to loaded values'
+            OnClick = btnResetParamsClick
+          end
+          object btnUseFitted: TButton
+            Align = Left
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Position.X = 182.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 170.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Text = 'Use fitted as new guess'
+            OnClick = btnUseFittedClick
+          end
+          object btnProfile: TButton
+            Align = Left
+            Hint = 
+              'Holds each fitted parameter at a range of values and re-fits the' +
+              ' rest, to find what the data really constrains. Slower than a fi' +
+              't and far more informative than a standard error.'
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Position.X = 358.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 180.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 2
+            Text = 'Profile likelihood...'
+            ParentShowHint = False
+            ShowHint = True
+            OnClick = btnProfileClick
+          end
+          object btnBootstrap: TButton
+            Align = Left
+            Hint = 
+              'Re-fits the model a few hundred times against datasets built by ' +
+              'reshuffling this fit'#39's own residuals, and reports the spread of ' +
+              'the answers. Works with any optimizer, including ones that give ' +
+              'no standard error at all. Costs one complete fit per replicate.'
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Position.X = 544.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 130.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 3
+            Text = 'Bootstrap...'
+            ParentShowHint = False
+            ShowHint = True
+            OnClick = btnBootstrapClick
+          end
+          object lblReplicates: TLabel
+            Align = Left
+            Margins.Left = 10.000000000000000000
+            Position.X = 684.000000000000000000
+            Size.Width = 70.000000000000000000
+            Size.Height = 40.000000000000000000
+            Size.PlatformDefault = False
+            Text = 'Replicates'
+            TabOrder = 4
+          end
+          object edtReplicates: TEdit
+            Touch.InteractiveGestures = [LongTap, DoubleTap]
+            Align = Left
+            TabOrder = 5
+            Text = '200'
+            Position.X = 754.000000000000000000
+            Position.Y = 6.000000000000000000
+            Hint = 
+              'How many synthetic datasets to fit. Each one is a complete fit, ' +
+              'so this multiplies the cost of the original run directly. Below ' +
+              '20 no confidence interval is reported at all - the percentiles w' +
+              'ould be reading their own extreme values.'
+            Margins.Top = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Size.Width = 60.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            ParentShowHint = False
+            ShowHint = True
+          end
+        end
+        object memResults: TMemo
+          Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+          DataDetectorTypes = []
+          ReadOnly = True
+          StyledSettings = [Style, FontColor]
+          TextSettings.Font.Family = 'Courier New'
+          TextSettings.Font.Size = 16.000000000000000000
+          Align = Client
+          Size.Width = 835.000000000000000000
+          Size.Height = 320.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Viewport.Width = 831.000000000000000000
+          Viewport.Height = 316.000000000000000000
+        end
+        object pnlCorrelation: TLayout
+          Align = Bottom
+          Position.Y = 360.000000000000000000
+          Size.Width = 835.000000000000000000
+          Size.Height = 200.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          object lblCorrelation: TLabel
+            Align = Top
+            StyledSettings = [Family, Size, FontColor]
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 4.000000000000000000
+            Position.X = 6.000000000000000000
+            Position.Y = 4.000000000000000000
+            Size.Width = 829.000000000000000000
+            Size.Height = 22.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'Parameter correlation matrix'
+            TabOrder = 0
+          end
+          object grdCorrelation: TStringGrid
+            Align = Client
+            CanFocus = True
+            ClipChildren = True
+            Margins.Left = 6.000000000000000000
+            Margins.Right = 6.000000000000000000
+            Margins.Bottom = 6.000000000000000000
+            Size.Width = 823.000000000000000000
+            Size.Height = 168.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            RowCount = 0
+            Viewport.Width = 819.000000000000000000
+            Viewport.Height = 143.000000000000000000
+          end
+        end
+      end
+    end
+  end
+  object splMain: TSplitter
+    Align = Left
+    Cursor = crHSplit
+    MinSize = 240.000000000000000000
+    Position.X = 835.000000000000000000
+    Position.Y = 40.000000000000000000
+    Size.Width = 6.000000000000000000
+    Size.Height = 872.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object pnlPlot: TLayout
+    Align = Client
+    Size.Width = 655.000000000000000000
+    Size.Height = 872.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    object pnlPlotTools: TLayout
+      Align = Top
+      Size.Width = 655.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object lblPlotView: TLabel
+        Position.X = 8.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 40.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'View'
+        TabOrder = 0
+      end
+      object cboPlotView: TComboBox
+        Items.Strings = (
+          'Residuals'
+          'Profile likelihood')
+        ItemIndex = 0
+        Position.X = 52.000000000000000000
+        Position.Y = 5.000000000000000000
+        Size.Width = 180.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        OnChange = cboPlotViewChange
+      end
+      object btnEditFit: TButton
+        Position.X = 244.000000000000000000
+        Position.Y = 5.000000000000000000
+        Size.Width = 90.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Edit fit...'
+        OnClick = btnEditFitClick
+      end
+      object btnSelectResiduals: TButton
+        Position.X = 342.000000000000000000
+        Position.Y = 5.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Residuals...'
+        OnClick = btnSelectResidualsClick
+      end
+      object chkShowAllSets: TCheckBox
+        Position.X = 474.000000000000000000
+        Position.Y = 7.000000000000000000
+        Size.Width = 150.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 4
+        Text = 'All datasets'
+        Visible = False
+        OnChange = chkShowAllSetsChange
+      end
+    end
+    object lblPlotStatus: TLabel
+      Align = Bottom
+      Margins.Left = 8.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Position.X = 8.000000000000000000
+      Position.Y = 848.000000000000000000
+      Size.Width = 639.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Load a model and import data to see the preview.'
+      TabOrder = 0
+    end
+    object plotResiduals: TSkPlotPaintBox
+      Align = Bottom
+      HitTest = True
+      Position.Y = 566.000000000000000000
+      Size.Width = 655.000000000000000000
+      Size.Height = 282.000000000000000000
+      Size.PlatformDefault = False
+      PickTolerance = 8.000000000000000000
+      AxisLimits.MaxX = 1.000000000000000000
+      AxisLimits.MaxY = 1.000000000000000000
+      AxisStyle.LogX = False
+      AxisStyle.LogY = False
+      AxisStyle.XMajorTickLength = 8.000000000000000000
+      AxisStyle.XMinorTickLength = 5.000000000000000000
+      AxisStyle.YMajorTickLength = 8.000000000000000000
+      AxisStyle.YMinorTickLength = 5.000000000000000000
+      AutoXScaling = True
+      AutoYScaling = True
+      ChartTitle.Text = 'Residuals'
+      ChartTitle.Visible = True
+      ChartTitle.Color = claBlack
+      ChartTitle.FontSize = 16.000000000000000000
+      XAxisTitle.Text = 'Time'
+      XAxisTitle.Visible = True
+      XAxisTitle.Color = claBlack
+      XAxisTitle.FontSize = 14.000000000000000000
+      YAxisTitle.Text = 'Residual'
+      YAxisTitle.Visible = True
+      YAxisTitle.Color = claBlack
+      YAxisTitle.FontSize = 14.000000000000000000
+      XAxisFontSize = 14.000000000000000000
+      YAxisFontSize = 14.000000000000000000
+      OriginOnAxis = True
+      PlotAreaColor = claWhite
+      PlotBorderColor = claBlack
+      PlotBorderWidth = 1.500000000000000000
+      PlotBorderVisible = True
+      BackGroundColor = claWhite
+    end
+    object splPlots: TSplitter
+      Align = Bottom
+      Cursor = crVSplit
+      MinSize = 80.000000000000000000
+      Position.Y = 560.000000000000000000
+      Size.Width = 655.000000000000000000
+      Size.Height = 6.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object plotFit: TSkPlotPaintBox
+      Align = Client
+      HitTest = True
+      Size.Width = 655.000000000000000000
+      Size.Height = 524.000000000000000000
+      Size.PlatformDefault = False
+      PickTolerance = 8.000000000000000000
+      AxisLimits.MaxX = 1.000000000000000000
+      AxisLimits.MaxY = 1.000000000000000000
+      AxisStyle.LogX = False
+      AxisStyle.LogY = False
+      AxisStyle.XMajorTickLength = 8.000000000000000000
+      AxisStyle.XMinorTickLength = 5.000000000000000000
+      AxisStyle.YMajorTickLength = 8.000000000000000000
+      AxisStyle.YMinorTickLength = 5.000000000000000000
+      AutoXScaling = True
+      AutoYScaling = True
+      ChartTitle.Text = 'Fit'
+      ChartTitle.Visible = True
+      ChartTitle.Color = claBlack
+      ChartTitle.FontSize = 16.000000000000000000
+      XAxisTitle.Text = 'Time'
+      XAxisTitle.Visible = True
+      XAxisTitle.Color = claBlack
+      XAxisTitle.FontSize = 14.000000000000000000
+      YAxisTitle.Text = 'Concentration'
+      YAxisTitle.Visible = True
+      YAxisTitle.Color = claBlack
+      YAxisTitle.FontSize = 14.000000000000000000
+      XAxisFontSize = 14.000000000000000000
+      YAxisFontSize = 14.000000000000000000
+      OriginOnAxis = True
+      PlotAreaColor = claWhite
+      PlotBorderColor = claBlack
+      PlotBorderWidth = 1.500000000000000000
+      PlotBorderVisible = True
+      BackGroundColor = claWhite
+    end
+  end
+  object dlgOpenModel: TOpenDialog
+    Filter = 
+      'Model files|*.ant;*.txt;*.xml;*.sbml|Antimony files|*.ant;*.txt|' +
+      'SBML files|*.xml;*.sbml|All files|*.*'
+    Options = [ofHideReadOnly, ofPathMustExist, ofFileMustExist, ofEnableSizing]
+    Title = 'Load an SBML or Antimony model'
+    Left = 232
+    Top = 96
+  end
+  object dlgOpenCSV: TOpenDialog
+    Filter = 'Data files|*.csv;*.txt;*.tsv|All files|*.*'
+    Options = [ofHideReadOnly, ofAllowMultiSelect, ofPathMustExist, ofFileMustExist, ofEnableSizing]
+    Title = 'Import experimental data'
+    Left = 232
+    Top = 160
+  end
+  object dlgOpenProject: TOpenDialog
+    Filter = 'Fitting projects|*.omex|All files|*.*'
+    Options = [ofHideReadOnly, ofPathMustExist, ofFileMustExist, ofEnableSizing]
+    Title = 'Open a fitting project'
+    Left = 232
+    Top = 224
+  end
+  object dlgSaveProject: TSaveDialog
+    DefaultExt = 'omex'
+    Filter = 'Fitting projects|*.omex|All files|*.*'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofPathMustExist, ofEnableSizing]
+    Title = 'Save fitting project'
+    Left = 232
+    Top = 288
+  end
+  object dlgSaveModel: TSaveDialog
+    DefaultExt = 'xml'
+    Filter = 'SBML files|*.xml;*.sbml|All files|*.*'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofPathMustExist, ofEnableSizing]
+    Title = 'Export model as SBML'
+    Left = 232
+    Top = 352
+  end
+  object MainMenu1: TMainMenu
+    Left = 216
+    Top = 434
+    object mnuFile: TMenuItem
+      Text = 'File'
+      object mnuNew: TMenuItem
+        Locked = True
+        Text = 'New'
+      end
+      object mnuOpen: TMenuItem
+        Locked = True
+        Text = 'Open'
+      end
+      object MenuItem4: TMenuItem
+        Locked = True
+        Text = '-'
+      end
+      object mnuSave: TMenuItem
+        Locked = True
+        Text = 'Save'
+      end
+      object mnuSaveAs: TMenuItem
+        Locked = True
+        Text = 'Save As...'
+      end
+      object MenuItem7: TMenuItem
+        Locked = True
+        Text = '-'
+      end
+      object mnuQuit: TMenuItem
+        Locked = True
+        Text = 'Quit'
+      end
+    end
+    object MenuItem2: TMenuItem
+      Text = 'Edit'
+      object mnuPreferences: TMenuItem
+        Locked = True
+        Text = 'Preferences...'
+        OnClick = mnuPreferencesClick
+      end
+    end
+    object mnuHelp: TMenuItem
+      Text = 'Help'
+      object mnuAbout: TMenuItem
+        Locked = True
+        Text = 'About'
+        OnClick = mnuAboutClick
+      end
+    end
+  end
+end
